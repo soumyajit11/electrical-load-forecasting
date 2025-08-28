@@ -1,0 +1,29 @@
+data:
+  raw_path: "data/raw/electricity_load.csv"
+  processed_path: "data/processed/processed_data.csv"
+  test_size: 0.2
+  val_size: 0.1
+  sequence_length: 24  # 24 hours for time series sequences
+
+features:
+  include_datetime_features: true
+  include_holidays: true
+  include_temperature: false  # Set to true if you have temperature data
+
+model:
+  arima_params:
+    order: (2, 1, 2)
+    seasonal_order: (1, 1, 1, 24)
+  lstm_params:
+    units: 50
+    activation: "relu"
+    recurrent_activation: "sigmoid"
+    dropout: 0.2
+    recurrent_dropout: 0.2
+    epochs: 100
+    batch_size: 32
+    learning_rate: 0.001
+
+training:
+  early_stopping_patience: 10
+  reduce_lr_patience: 5
